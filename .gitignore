@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+packaging/output/
+bin/ffmpeg*
+bin/ffprobe*
+.venv/
