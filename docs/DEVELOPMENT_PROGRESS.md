@@ -60,6 +60,7 @@ import → convert → analyse → approve grid → configure → generate → p
   on Hard). Auto-Fix usually resolves it.
 - With "Custom" lighting and flashes disabled, a few flash-type values can still come from accent events. Reduced
   flashing still applies.
+- **Tempo estimate on real recordings with a slightly wandering tempo can be biased.** Seen on a real song: detected 139.10 BPM against ArrowVortex's 138.88, about a one-beat drift by the end. The variable-tempo detector only splits regions on changes of more than 4 % or more than 25 ms of residual, so 1–2 % wander is averaged into one constant tempo. Workaround: enter the BPM and offset manually, or add BPM changes. Fix planned: whole-song least-squares tempo fit and more sensitive tempo-change detection, validated on real audio.
 - Downbeat and bar logic assume 4/4.
 - The packaged build is large (about 630 MB on Linux).
 
@@ -124,11 +125,12 @@ python -m pytest -q   →   61 passed
 
 ## Next priorities
 
-1. Manual verification on Windows: build, install, ChroMapper open/edit/save, in-game play. Record the results here.
-2. Fix anything found in step 1.
-3. Bomb patterns (resets and dodges), with validation.
-4. A time-signature setting (3/4, 6/8) for bars and sections.
-5. Optional V3 event-box lighting.
+1. Improve tempo estimation for real recordings with slight tempo wander (see Known issues); add a regression test with a synthetic wandering-tempo track.
+2. Manual verification on Windows: build, install, ChroMapper open/edit/save, in-game play. Record the results here.
+3. Fix anything else found in manual testing.
+4. Bomb patterns (resets and dodges), with validation.
+5. A time-signature setting (3/4, 6/8) for bars and sections.
+6. Optional V3 event-box lighting.
 
 ## Roadmap
 
@@ -145,4 +147,4 @@ python -m pytest -q   →   61 passed
 
 | Date | Tester | ChroMapper | Beat Saber | Result |
 |---|---|---|---|---|
-| — | — | — | — | Not yet performed |
+| 2026-12-03 | Project owner (Windows) | Used (version not recorded) | Viewed in ArcViewer | Ran from source on Windows: install, app start, Quick Generate, export and opening in ChroMapper all worked. **Sync issue on a real song:** a sped-up cover, about 139 BPM, with a slightly wandering tempo. Detected 139.099 BPM (constant); ArrowVortex reported 138.876 / 139.04. Notes started in sync and drifted by about one beat towards the end. Fixed manually by entering ArrowVortex's BPM 138.876 and first beat 143 ms on Beat Analysis. |
